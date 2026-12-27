@@ -1,0 +1,54 @@
+plugins {
+    id 'com.android.application'
+}
+
+def props = new Properties()
+def localFile = rootProject.file('local.properties')
+if (localFile.exists()) {
+    localFile.withInputStream { props.load(it) }
+}
+
+android {
+    namespace 'com.tvbox.updater2'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.tvbox.updater2'
+        minSdk 21
+        targetSdk 34
+        versionCode 14
+        versionName '1.0.8'
+    }
+
+    signingConfigs {
+        release {
+            def envOrProp = { String key, String env ->
+                props.getProperty(key) ?: System.getenv(env)
+            }
+            def store = envOrProp('ota2.storeFile', 'OTA2_STORE_FILE')
+            def pass = envOrProp('ota2.storePassword', 'OTA2_STORE_PASSWORD')
+            def alias = envOrProp('ota2.keyAlias', 'OTA2_KEY_ALIAS')
+            def aliasPass = envOrProp('ota2.keyPassword', 'OTA2_KEY_PASSWORD')
+            if (store && pass && alias && aliasPass) {
+                storeFile rootProject.file(store)
+                storePassword pass
+                keyAlias alias
+                keyPassword aliasPass
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (signingConfigs.release.storeFile != null) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
