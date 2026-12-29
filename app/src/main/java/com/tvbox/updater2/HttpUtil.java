@@ -77,7 +77,7 @@ final class HttpUtil {
         long total = -1;
         boolean rangeSupported = false;
 
-        ConnHolder probe = openFollow(url, token, "bytes=0-0", null);
+        ConnHolder probe = openFollow(url, token, "bytes=0-0", "application/octet-stream");
         try {
             HttpURLConnection conn = probe.conn;
             int code = conn.getResponseCode();
@@ -98,7 +98,7 @@ final class HttpUtil {
         }
 
         if (!rangeSupported || total <= 0) {
-            ConnHolder h = openFollow(url, token, null, null);
+            ConnHolder h = openFollow(url, token, null, "application/octet-stream");
             try {
                 HttpURLConnection conn = h.conn;
                 int code = conn.getResponseCode();
@@ -126,7 +126,7 @@ final class HttpUtil {
                 for (int attempt = 1; attempt <= 3 && !ok; attempt++) {
                     ConnHolder h = null;
                     try {
-                        h = openFollow(url, token, "bytes=" + pos + "-" + end, null);
+                        h = openFollow(url, token, "bytes=" + pos + "-" + end, "application/octet-stream");
                         HttpURLConnection conn = h.conn;
                         int c = conn.getResponseCode();
                         if (c != 206 && c != 200) throw new IOException("HTTP " + c);
