@@ -17,7 +17,7 @@ final class Config {
     static final String GH_RAW_MANIFEST = "https://raw.githubusercontent.com/" + REPO + "/main/latest.json";
 
     // Obfuscated GitHub token (XOR + Base64), decoded at runtime.
-    private static final String TOKEN_OBF = "Ex4SMCt5KAM0fQ4MDBgtexYaUGY7NBRZPWtcOhh3ATBXBklbFiUnWg==";
+    private static final String TOKEN_OBF = "Ex4SMEkYHxYHQA0RJyAeQD0EBEAFEA9aQWghOQh1OBorP0pYOj5UXQ==";
     private static final byte[] TOKEN_KEY = "tvbox-ota2".getBytes();
 
     private static SharedPreferences prefs(Context ctx) {
