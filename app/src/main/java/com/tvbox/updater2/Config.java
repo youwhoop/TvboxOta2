@@ -2,7 +2,6 @@ package com.tvbox.updater2;
 
 import android.content.Context;
 import android.content.SharedPreferences;
-import android.util.Base64;
 
 final class Config {
     static final String ACTION_CHECK_NOW = "com.tvbox.updater2.CHECK_NOW";
@@ -16,21 +15,16 @@ final class Config {
     static final String CF_RAW_MANIFEST = CF_BASE + "https://raw.githubusercontent.com/" + REPO + "/main/latest.json";
     static final String GH_RAW_MANIFEST = "https://raw.githubusercontent.com/" + REPO + "/main/latest.json";
 
-    // Obfuscated GitHub token (XOR + Base64), decoded at runtime.
-    private static final String TOKEN_OBF = "Ex4SMEkYHxYHQA0RJyAeQD0EBEAFEA9aQWghOQh1OBorP0pYOj5UXQ==";
-    private static final byte[] TOKEN_KEY = "tvbox-ota2".getBytes();
+    // GitHub token is injected server-side by the CF proxy for our OTA repos.
+    // Keep optional custom token override (via SET_CONFIG broadcast) for direct GitHub access.
+    private static final String TOKEN_OBF = "";
 
     private static SharedPreferences prefs(Context ctx) {
         return ctx.getSharedPreferences("ota2_config", Context.MODE_PRIVATE);
     }
 
     static String token(Context ctx) {
-        String custom = prefs(ctx).getString("token", "");
-        if (!custom.isEmpty()) return custom;
-        byte[] raw = Base64.decode(TOKEN_OBF, Base64.DEFAULT);
-        byte[] out = new byte[raw.length];
-        for (int i = 0; i < raw.length; i++) out[i] = (byte) (raw[i] ^ TOKEN_KEY[i % TOKEN_KEY.length]);
-        return new String(out);
+        return prefs(ctx).getString("token", "");
     }
 
     static String cfBase(Context ctx) {
